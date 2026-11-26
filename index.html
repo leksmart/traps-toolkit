@@ -140,8 +140,7 @@ i,em{font-style:italic}
 .button.soft:hover{background:#E6E6E6;color:var(--ink)}
 .button.danger{background:var(--udc-red);border-color:var(--udc-red);color:#fff}
 .button.danger:hover{background:var(--udc-red-dark);border-color:var(--udc-red-dark)}
-.button:disabled:hover{background:inherit;color:inherit}
-.button.primary:disabled:hover::after{width:0;opacity:0}
+.button:disabled{pointer-events:none}
 .quiet-button{border:0;background:transparent;padding:4px 0;color:var(--udc-red-dark);font-size:.92rem;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .quiet-button:hover{color:var(--udc-red)}
 .inline-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
@@ -1234,10 +1233,11 @@ function undoReading() {
   const last = undoStack.pop();
   if (!last) return;
   const test = TESTS.find(({ id }) => id === last.test);
+  openGroups.add(test.group);
   setReading(last.test, last.previous, false);
   if (!$("test-list").querySelector('[data-test="' + last.test + '"]')) {
     $("test-search").value = "";
-    openGroups.add(test.group);
+    $("scored-only").checked = false;
     renderTests();
   }
   const row = focusTest(last.test);
@@ -1326,7 +1326,8 @@ function renderMatches(preserveDetails = false) {
 }
 
 function currentPicks() {
-  return compareSet ?? lastRanking.slice(0, 2).map(({ profile }) => profileIndex(profile));
+  const ranked = lastRanking.map(({ profile }) => profileIndex(profile));
+  return compareSet ? compareSet.filter((index) => ranked.includes(index)) : ranked.slice(0, 2);
 }
 
 const SHORT_CALL = { v: "var.", w: "weak", d: "disp.", u: "·" };
