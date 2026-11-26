@@ -1130,7 +1130,7 @@ let chosenSpecies = 0;
 let undoStack = [];
 let compareSet = null; // null = automatic: the top two candidates
 let lastRanking = [];
-const closedGroups = new Set();
+const openGroups = new Set(); // test sections start collapsed until the user expands them
 const activeIsolate = () => lab.isolates[lab.active];
 const isolateDisplayName = (row, i) => row.name.trim() || "Isolate " + (i + 1);
 
@@ -1194,7 +1194,7 @@ function renderTests() {
   $("test-list").innerHTML = (groups.map((group) => {
     const inGroup = eligible.filter((t) => t.group === group);
     const done = inGroup.filter(({ id }) => isSign(values[id])).length;
-    const open = query || !closedGroups.has(group);
+    const open = query || openGroups.has(group);
     return '<details class="group" data-group="' + escapeHTML(group) + '"' + (open ? " open" : "") + '><summary><span>' + group +
       '</span><span class="group-count">' + done + " / " + inGroup.length + ' entered</span><span class="group-bar" aria-hidden="true"><span style="width:' +
       (100 * done / inGroup.length) + '%"></span></span></summary><div class="group-body">' +
@@ -1237,7 +1237,7 @@ function undoReading() {
   setReading(last.test, last.previous, false);
   if (!$("test-list").querySelector('[data-test="' + last.test + '"]')) {
     $("test-search").value = "";
-    closedGroups.delete(test.group);
+    openGroups.add(test.group);
     renderTests();
   }
   const row = focusTest(last.test);
@@ -1251,7 +1251,7 @@ function jumpToTest(testId) {
   if (!test) return;
   $("test-search").value = "";
   if (!coverage.get(testId)) $("scored-only").checked = false;
-  closedGroups.delete(test.group);
+  openGroups.add(test.group);
   renderTests();
   const row = $("test-list").querySelector('[data-test="' + testId + '"]');
   row?.scrollIntoView({ block: "center" });
@@ -1716,8 +1716,8 @@ $("test-list").addEventListener("keydown", (event) => {
 $("test-list").addEventListener("toggle", (event) => {
   const group = event.target;
   if (!group.matches?.("details.group") || $("test-search").value.trim()) return;
-  if (group.open) closedGroups.delete(group.dataset.group);
-  else closedGroups.add(group.dataset.group);
+  if (group.open) openGroups.add(group.dataset.group);
+  else openGroups.delete(group.dataset.group);
 }, true);
 document.addEventListener("keydown", (event) => {
   if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.key.toLowerCase() !== "z" || $("pheno").hidden) return;
