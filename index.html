@@ -343,6 +343,7 @@ details>p,details>ul{margin-top:8px}
 /* ---------- PCR ---------- */
 #pcr .pcr-instruction{font-size:.92rem;line-height:1.5;color:var(--udc-red-dark)}
 #pcr .pcr-instruction .compact-list{font-size:inherit}
+#rx-enzyme-final-unit{width:7.25rem}
 .pcr-label-note{font-size:.92rem;color:var(--ink);background:var(--gold-wash);border-left:4px solid var(--udc-gold-dark);padding:9px 11px;margin-bottom:8px}
 .pcr-input-table{min-width:420px;font-size:.92rem}
 .pcr-input-table th,.pcr-input-table td{vertical-align:middle;padding:6px}
@@ -652,25 +653,30 @@ details>p,details>ul{margin-top:8px}
           </div></fieldset>
           <fieldset class="fieldset pcr-concentrations"><legend>Concentrations</legend>
             <p class="pcr-label-note pcr-instruction" id="pcr-label-note"><strong>Check the reagent label first.</strong> Copy the stock concentration and unit from the reagent label or product sheet. Enter the desired final concentration from your approved assay sheet.</p>
-            <div class="table-scroll"><table class="pcr-input-table" aria-describedby="pcr-label-note"><thead><tr><th scope="col">Component</th><th scope="col" class="pcr-stock">Stock concentration</th><th scope="col" class="pcr-final">Desired final concentration</th></tr></thead>
+            <p class="pcr-label-note pcr-instruction" id="pcr-teaching-values"><strong>Typical final values for an individual-reagent PCR mix (editable teaching defaults).</strong> MgCl₂ 1.5 mM, dNTPs 0.2 mM each, PCR buffer 1×, forward and reverse primers 250 nM each, and Taq DNA polymerase 2.5 U per reaction. Change any value or unit to match your approved assay sheet.</p>
+            <details>
+              <summary>Why might my values differ?</summary>
+              <p class="pcr-instruction above-row">Check whether the primer pair, polymerase, or mix formulation changed. Use the current assay sheet for final values and the reagent label for stocks. Check whether the buffer or MasterMix already contains MgCl₂ or dNTPs before adding them as separate components. For Taq, check whether the assay lists total units per reaction or units per microliter.</p>
+            </details>
+            <div class="table-scroll above-row"><table class="pcr-input-table" aria-describedby="pcr-label-note pcr-teaching-values"><thead><tr><th scope="col">Component</th><th scope="col" class="pcr-stock">Stock concentration or activity</th><th scope="col" class="pcr-final">Desired final concentration or activity</th></tr></thead>
             <tbody>
               <tr id="rx-base-field"><th scope="row">Base mix (MasterMix or SuperMix)</th><td class="pcr-stock"><div class="pcr-cell"><input id="rx-stock" type="number" min="0" step="any" placeholder="e.g., 2" aria-label="Base mix stock concentration"><select id="rx-stock-unit" aria-label="Base mix stock unit"><option value="×">×</option><option value="mM">mM</option><option value="µM">µM</option><option value="nM">nM</option></select></div></td><td class="pcr-final"><div class="pcr-cell"><input id="rx-mixfinal" type="number" min="0" step="any" value="1" aria-label="Base mix desired final concentration"><select id="rx-mixfinal-unit" aria-label="Base mix final unit"><option value="×">×</option><option value="mM">mM</option><option value="µM">µM</option><option value="nM">nM</option></select></div></td></tr>
-              <tr id="rx-forward-field"><th scope="row">Forward primer</th><td class="pcr-stock"><div class="pcr-cell"><input id="rx-fstock" type="number" min="0" step="any" aria-label="Forward primer stock concentration"><select id="rx-fstock-unit" aria-label="Forward primer stock concentration unit"><option value="µM">µM</option><option value="mM">mM</option><option value="nM">nM</option></select></div></td><td class="pcr-final"><div class="pcr-cell"><input id="rx-ffinal" type="number" min="0" step="any" aria-label="Forward primer final concentration"><select id="rx-ffinal-unit" aria-label="Forward primer final concentration unit"><option value="µM">µM</option><option value="mM">mM</option><option value="nM">nM</option></select></div></td></tr>
-              <tr id="rx-reverse-field"><th scope="row">Reverse primer</th><td class="pcr-stock"><div class="pcr-cell"><input id="rx-rstock" type="number" min="0" step="any" aria-label="Reverse primer stock concentration"><select id="rx-rstock-unit" aria-label="Reverse primer stock concentration unit"><option value="µM">µM</option><option value="mM">mM</option><option value="nM">nM</option></select></div></td><td class="pcr-final"><div class="pcr-cell"><input id="rx-rfinal" type="number" min="0" step="any" aria-label="Reverse primer final concentration"><select id="rx-rfinal-unit" aria-label="Reverse primer final concentration unit"><option value="µM">µM</option><option value="mM">mM</option><option value="nM">nM</option></select></div></td></tr>
+              <tr id="rx-forward-field"><th scope="row">Forward primer</th><td class="pcr-stock"><div class="pcr-cell"><input id="rx-fstock" type="number" min="0" step="any" aria-label="Forward primer stock concentration"><select id="rx-fstock-unit" aria-label="Forward primer stock concentration unit"><option value="µM">µM</option><option value="mM">mM</option><option value="nM">nM</option></select></div></td><td class="pcr-final"><div class="pcr-cell"><input id="rx-ffinal" type="number" min="0" step="any" value="250" aria-label="Forward primer final concentration"><select id="rx-ffinal-unit" data-touched="1" aria-label="Forward primer final concentration unit"><option value="µM">µM</option><option value="mM">mM</option><option value="nM" selected>nM</option></select></div></td></tr>
+              <tr id="rx-reverse-field"><th scope="row">Reverse primer</th><td class="pcr-stock"><div class="pcr-cell"><input id="rx-rstock" type="number" min="0" step="any" aria-label="Reverse primer stock concentration"><select id="rx-rstock-unit" aria-label="Reverse primer stock concentration unit"><option value="µM">µM</option><option value="mM">mM</option><option value="nM">nM</option></select></div></td><td class="pcr-final"><div class="pcr-cell"><input id="rx-rfinal" type="number" min="0" step="any" value="250" aria-label="Reverse primer final concentration"><select id="rx-rfinal-unit" data-touched="1" aria-label="Reverse primer final concentration unit"><option value="µM">µM</option><option value="mM">mM</option><option value="nM" selected>nM</option></select></div></td></tr>
               <tr id="rx-pm-field" hidden><th scope="row">Prepared primer mix</th><td class="pcr-stock"><div class="pcr-cell"><input id="rx-pmstock" type="number" min="0" step="any" aria-label="Prepared primer mix stock concentration"><select id="rx-pmstock-unit" aria-label="Prepared primer mix stock concentration unit"><option value="×">×</option><option value="µM">µM</option><option value="mM">mM</option><option value="nM">nM</option></select></div></td><td class="pcr-final"><div class="pcr-cell"><input id="rx-pmfinal" type="number" min="0" step="any" aria-label="Prepared primer mix final concentration"><select id="rx-pmfinal-unit" aria-label="Prepared primer mix final concentration unit"><option value="×">×</option><option value="µM">µM</option><option value="mM">mM</option><option value="nM">nM</option></select></div></td></tr>
               <tr id="rx-premix-note" hidden><th scope="row">Prepared primer mix</th><td colspan="2">Uses the per-tube volume entered above.</td></tr>
               <tr><th scope="row">Template DNA</th><td class="pcr-stock"><div class="pcr-cell"><input id="rx-dna" type="number" min="0" step="any" aria-label="Template DNA stock concentration in nanograms per microliter"><span>ng/µL</span></div></td><td class="pcr-final"><div class="pcr-cell" id="rx-dna-final-field" hidden><input id="rx-dna-final" type="number" min="0" step="any" aria-label="Template DNA desired final concentration in nanograms per microliter"><span>ng/µL</span></div><span class="quiet" id="rx-dna-final-note">Calculated from stock and volume</span></td></tr>
             </tbody>
             <tbody id="rx-component-fields" hidden>
-              <tr><th scope="row">Taq polymerase activity</th><td class="pcr-stock"><div class="pcr-cell"><input id="rx-enzyme-stock" type="number" min="0" step="any" placeholder="5" aria-label="Taq polymerase stock activity in units per microliter"><span>U/µL</span></div></td><td class="pcr-final"><div class="pcr-cell"><input id="rx-enzyme-final" type="number" min="0" step="any" aria-label="Taq polymerase desired final activity in units per microliter"><span>U/µL</span></div></td></tr>
-              <tr id="rx-buffer-field"><th scope="row">PCR buffer</th><td class="pcr-stock"><div class="pcr-cell"><input id="rx-buffer-stock" type="number" min="0" step="any" placeholder="10" aria-label="PCR buffer stock concentration"><select id="rx-buffer-stock-unit" aria-label="PCR buffer stock concentration unit"><option value="×">×</option><option value="µM">µM</option><option value="mM">mM</option><option value="nM">nM</option></select></div></td><td class="pcr-final"><div class="pcr-cell"><input id="rx-buffer-final" type="number" min="0" step="any" aria-label="PCR buffer final concentration"><select id="rx-buffer-final-unit" aria-label="PCR buffer final concentration unit"><option value="×">×</option><option value="µM">µM</option><option value="mM">mM</option><option value="nM">nM</option></select></div></td></tr>
-              <tr id="rx-dntp-field"><th scope="row">dNTP mix</th><td class="pcr-stock"><div class="pcr-cell"><input id="rx-dntp-stock" type="number" min="0" step="any" placeholder="10" aria-label="dNTP mix stock concentration"><select id="rx-dntp-stock-unit" aria-label="dNTP mix stock concentration unit"><option value="×">×</option><option value="µM">µM</option><option value="mM" selected>mM</option><option value="nM">nM</option></select></div></td><td class="pcr-final"><div class="pcr-cell"><input id="rx-dntp-final" type="number" min="0" step="any" aria-label="dNTP mix final concentration"><select id="rx-dntp-final-unit" aria-label="dNTP mix final concentration unit"><option value="×">×</option><option value="µM">µM</option><option value="mM" selected>mM</option><option value="nM">nM</option></select></div></td></tr>
-              <tr id="rx-mg-field"><th scope="row">MgCl₂</th><td class="pcr-stock"><div class="pcr-cell"><input id="rx-mg-stock" type="number" min="0" step="any" placeholder="25" aria-label="MgCl₂ stock concentration"><select id="rx-mg-stock-unit" aria-label="MgCl₂ stock concentration unit"><option value="×">×</option><option value="µM">µM</option><option value="mM" selected>mM</option><option value="nM">nM</option></select></div></td><td class="pcr-final"><div class="pcr-cell"><input id="rx-mg-final" type="number" min="0" step="any" aria-label="MgCl₂ final concentration"><select id="rx-mg-final-unit" aria-label="MgCl₂ final concentration unit"><option value="×">×</option><option value="µM">µM</option><option value="mM" selected>mM</option><option value="nM">nM</option></select></div></td></tr>
+              <tr><th scope="row">Taq polymerase activity</th><td class="pcr-stock"><div class="pcr-cell"><input id="rx-enzyme-stock" type="number" min="0" step="any" placeholder="5" aria-label="Taq polymerase stock activity in units per microliter"><span>U/µL</span></div></td><td class="pcr-final"><div class="pcr-cell"><input id="rx-enzyme-final" type="number" min="0" step="any" value="2.5" aria-label="Taq polymerase desired final activity"><select id="rx-enzyme-final-unit" aria-label="Taq polymerase final activity unit"><option value="U/reaction">U/reaction</option><option value="U/µL">U/µL</option></select></div></td></tr>
+              <tr id="rx-buffer-field"><th scope="row">PCR buffer</th><td class="pcr-stock"><div class="pcr-cell"><input id="rx-buffer-stock" type="number" min="0" step="any" placeholder="10" aria-label="PCR buffer stock concentration"><select id="rx-buffer-stock-unit" aria-label="PCR buffer stock concentration unit"><option value="×">×</option><option value="µM">µM</option><option value="mM">mM</option><option value="nM">nM</option></select></div></td><td class="pcr-final"><div class="pcr-cell"><input id="rx-buffer-final" type="number" min="0" step="any" value="1" aria-label="PCR buffer final concentration"><select id="rx-buffer-final-unit" data-touched="1" aria-label="PCR buffer final concentration unit"><option value="×">×</option><option value="µM">µM</option><option value="mM">mM</option><option value="nM">nM</option></select></div></td></tr>
+              <tr id="rx-dntp-field"><th scope="row">dNTP mix</th><td class="pcr-stock"><div class="pcr-cell"><input id="rx-dntp-stock" type="number" min="0" step="any" placeholder="10" aria-label="dNTP mix stock concentration"><select id="rx-dntp-stock-unit" aria-label="dNTP mix stock concentration unit"><option value="×">×</option><option value="µM">µM</option><option value="mM" selected>mM</option><option value="nM">nM</option></select></div></td><td class="pcr-final"><div class="pcr-cell"><input id="rx-dntp-final" type="number" min="0" step="any" value="0.2" aria-label="dNTP mix final concentration"><select id="rx-dntp-final-unit" data-touched="1" aria-label="dNTP mix final concentration unit"><option value="×">×</option><option value="µM">µM</option><option value="mM" selected>mM</option><option value="nM">nM</option></select></div></td></tr>
+              <tr id="rx-mg-field"><th scope="row">MgCl₂</th><td class="pcr-stock"><div class="pcr-cell"><input id="rx-mg-stock" type="number" min="0" step="any" placeholder="25" aria-label="MgCl₂ stock concentration"><select id="rx-mg-stock-unit" aria-label="MgCl₂ stock concentration unit"><option value="×">×</option><option value="µM">µM</option><option value="mM" selected>mM</option><option value="nM">nM</option></select></div></td><td class="pcr-final"><div class="pcr-cell"><input id="rx-mg-final" type="number" min="0" step="any" value="1.5" aria-label="MgCl₂ final concentration"><select id="rx-mg-final-unit" data-touched="1" aria-label="MgCl₂ final concentration unit"><option value="×">×</option><option value="µM">µM</option><option value="mM" selected>mM</option><option value="nM">nM</option></select></div></td></tr>
             </tbody>
             </table></div>
             <label class="pcr-component-toggle" id="rx-components-field"><input id="rx-components" type="checkbox"> Include separate components</label>
             <div id="pcr-component-note" hidden>
-              <p class="pcr-instruction above-row"><strong>Common stock examples</strong> · dNTP mix 10 mM each, PCR buffer 10×, MgCl₂ 25 mM, and Taq DNA polymerase 5 U/µL. Enter the values on your reagent labels and leave unused rows blank.</p>
+              <p class="pcr-instruction above-row"><strong>Common stock examples</strong> · dNTP mix 10 mM each, PCR buffer 10×, MgCl₂ 25 mM, and Taq DNA polymerase 5 U/µL. Enter the values on your reagent labels. For unused components, leave the stock blank and keep or clear the suggested final value.</p>
               <p class="pcr-instruction above-row">For a dNTP mix, check whether the label gives the concentration per nucleotide or for the total mix. Use the same basis for stock and final concentrations.</p>
             </div>
           </fieldset>
@@ -687,6 +693,9 @@ details>p,details>ul{margin-top:8px}
               Batch volumes include the selected pipetting allowance.
             </p>
           </details>
+          <div class="inline-actions above-row">
+            <button class="button primary" type="submit" aria-controls="pcr-output">Calculate</button>
+          </div>
         </form>
         <div id="pcr-alerts" class="live" role="status"></div>
         <div id="pcr-output"></div>
@@ -1850,7 +1859,7 @@ tabs.forEach((tab, i) => {
 });
 const pcrCommonFields = ["samples", "positive", "ntc", "blank", "volume"];
 const pcrSeparatePrimers = ["fstock", "ffinal", "rstock", "rfinal"];
-const pcrOptionalComponents = [["Taq polymerase activity", "enzyme", "U/µL"], ["PCR buffer", "buffer", "×"],
+const pcrOptionalComponents = [["Taq polymerase activity", "enzyme", "U/µL", "U/reaction"], ["PCR buffer", "buffer", "×"],
   ["dNTP mix", "dntp", "×"], ["MgCl₂", "mg", "×"]];
 const pcrMolarUnits = { "mM": 1000, "µM": 1, "nM": 0.001 };
 const uL = (value) => value > 0 && value < 0.00001 ? value.toExponential(3) :
@@ -1873,14 +1882,18 @@ function pcrConcentrationRow(label, stock, final, stockUnit, finalUnit, volume) 
     return { error: "Enter positive stock and final concentrations for " + label + "." };
   }
   const molar = Object.hasOwn(pcrMolarUnits, stockUnit) && Object.hasOwn(pcrMolarUnits, finalUnit);
-  if (!molar && (stockUnit !== finalUnit || !["×", "ng/µL", "U/µL"].includes(stockUnit))) {
+  const activityPerReaction = stockUnit === "U/µL" && finalUnit === "U/reaction";
+  if (!molar && !activityPerReaction && (stockUnit !== finalUnit || !["×", "ng/µL", "U/µL"].includes(stockUnit))) {
     return { error: "Use compatible stock and final units for " + label + "." };
   }
   const start = molar ? stock * pcrMolarUnits[stockUnit] : stock;
-  const end = molar ? final * pcrMolarUnits[finalUnit] : final;
+  const finalConcentration = activityPerReaction ? final / volume : final;
+  const end = molar ? final * pcrMolarUnits[finalUnit] : finalConcentration;
   const dilution = start / end;
   if (!Number.isFinite(dilution) || dilution < 1 - 1e-12) {
-    return { error: "The desired final concentration for " + label + " must be at or below the stock concentration." };
+    return { error: activityPerReaction ?
+      "The requested Taq activity would require more than the full reaction volume at this stock activity." :
+      "The desired final concentration for " + label + " must be at or below the stock concentration." };
   }
   return {
     label, amount: volume / Math.max(1, dilution), dilution: Math.max(1, dilution),
@@ -1904,16 +1917,16 @@ function calculateMix(input) {
     return { error: "Review the units and ranges for the reagent inputs and pipetting allowance." };
   }
 
-  const component = (label, stockKey, finalKey, defaultUnit) => pcrConcentrationRow(label,
-    input[stockKey], input[finalKey], input.units?.[stockKey] || defaultUnit, input.units?.[finalKey] || defaultUnit, volume);
+  const component = (label, stockKey, finalKey, stockUnit, finalUnit = stockUnit) => pcrConcentrationRow(label,
+    input[stockKey], input[finalKey], input.units?.[stockKey] || stockUnit, input.units?.[finalKey] || finalUnit, volume);
   const base = input.individualBase ? [] : [component("Base mix (MasterMix or SuperMix)", "stock", "mixfinal", "×")];
   const primers = primerMode === "premix" ?
     [{ label: "Prepared primer mix", amount: input.premix, dilution: volume / input.premix }] :
     primerMode === "premix-concentration" ? [component("Prepared primer mix", "pmstock", "pmfinal", "×")] :
       [component("Forward primer", "fstock", "ffinal", "µM"), component("Reverse primer", "rstock", "rfinal", "µM")];
   const components = input.individualBase || input.includeComponents ? pcrOptionalComponents.filter(([, key]) =>
-    input[key + "-stock"] !== undefined || input[key + "-final"] !== undefined).map(([label, key, unit]) =>
-      component(label, key + "-stock", key + "-final", unit)) : [];
+    input[key + "-stock"] !== undefined || input[key + "-final"] !== undefined).map(([label, key, stockUnit, finalUnit]) =>
+      component(label, key + "-stock", key + "-final", stockUnit, finalUnit)) : [];
   if (input.individualBase && !components.length) {
     return { error: "Enter the components from your approved assay sheet, or select Prepared base mix." };
   }
@@ -2008,6 +2021,15 @@ function renderPCR() {
     const value = $("rx-" + k).value;
     return [k, value === "" ? undefined : Number(value)];
   }));
+  if (mode.includeComponents) {
+    for (const [, key] of pcrOptionalComponents) {
+      const finalKey = key + "-final";
+      const finalField = $("rx-" + finalKey);
+      if (input[key + "-stock"] === undefined && finalField.value === finalField.defaultValue) {
+        input[finalKey] = undefined;
+      }
+    }
+  }
   const units = Object.fromEntries(allKeys.map((key) => [key, $("rx-" + key + "-unit")?.value]));
   const result = invalid.length ? { error: "Review the highlighted input ranges and units." } : calculateMix({ ...input, ...mode, units });
   currentPCR = result.error ? null : result;
@@ -2325,9 +2347,10 @@ function selectedSOP() {
       steps: [
         "Use the prepared teaching DNA and approved assay sheet. Record the target, expected product, template ID, and run ID.",
         "Open the PCR Assistant. Plan the sample reactions, the no-template control, and any required positive or extraction controls. Label tubes from the worksheet before setup.",
+        "Complete the thermocycler program record from the instructor-approved assay sheet. Record the program ID or version, cycle count, and the temperature and duration for each applicable stage: initial denaturation, denaturation, annealing, extension, final extension, and optional hold. Verify the annealing setting against the approved assay sheet for the primer pair in use.",
         "Run the instructor-approved program. Review control results and the expected product before passing the sample to the sequencing stage. Log unexpected control results for instructor review."
       ],
-      check: "The template ID, reaction map, expected product, and observed control results are recorded.",
+      check: "The template ID, reaction map, verified thermocycler program, expected product, and observed control results are recorded.",
       tool: "pcr"
     },
     { ...sequencing, title: "Nanopore sequencing · " + sequencing.title, tool: "nano" }
