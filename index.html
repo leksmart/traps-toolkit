@@ -2347,11 +2347,30 @@ function selectedSOP() {
       steps: [
         "Use the prepared teaching DNA and approved assay sheet. Record the target, expected product, template ID, and run ID.",
         "Open the PCR Assistant. Plan the sample reactions, the no-template control, and any required positive or extraction controls. Label tubes from the worksheet before setup.",
-        "Complete the thermocycler program record from the instructor-approved assay sheet. Record the program ID or version, cycle count, and the temperature and duration for each applicable stage: initial denaturation, denaturation, annealing, extension, final extension, and optional hold. Verify the annealing setting against the approved assay sheet for the primer pair in use.",
+        "Use or adapt the suggested thermocycler program below (based on Thermo Scientific 2X PCR Master Mix recommendations and annealing temperatures from Bisi-Johnson et al. 2023). Record the program ID or version, cycle count, and the temperature and duration for each stage. Verify the annealing setting against the approved assay sheet for the primer pair in use. Use 3 min initial denaturation for boiled DNA extracts.",
         "Run the instructor-approved program. Review control results and the expected product before passing the sample to the sequencing stage. Log unexpected control results for instructor review."
       ],
       check: "The template ID, reaction map, verified thermocycler program, expected product, and observed control results are recorded.",
-      tool: "pcr"
+      tool: "pcr",
+      programRecord: [
+        { stage: "Initial denaturation", temp: "95 °C", duration: "2–3 min", cycles: "1" },
+        { stage: "Denaturation", temp: "95 °C", duration: "20–30 s", cycles: "30–35" },
+        { stage: "Annealing", temp: "Gene-specific (see table)", duration: "30 s", cycles: "30–35" },
+        { stage: "Extension", temp: "72 °C", duration: "60 s", cycles: "30–35" },
+        { stage: "Final extension", temp: "72 °C", duration: "5 min", cycles: "1" },
+        { stage: "Hold (optional)", temp: "4 °C", duration: "∞", cycles: "—" }
+      ],
+      annealingTable: [
+        { gene: "blaCTX-M", temp: "60 °C" },
+        { gene: "blaTEM", temp: "51 °C" },
+        { gene: "blaSHV", temp: "56 °C" },
+        { gene: "Lipase", temp: "52 °C" },
+        { gene: "Elastase", temp: "58 °C" },
+        { gene: "hlyA (haemolysin)", temp: "60 °C" },
+        { gene: "rfbE O157", temp: "58 °C" },
+        { gene: "fliC H7", temp: "52 °C" }
+      ],
+      reactionMix: "25 µL total: 12.5 µL 2X Thermo Scientific PCR Master Mix + 1 µL each primer (10 pmol) + 5.5 µL nuclease-free water + 5 µL DNA template."
     },
     { ...sequencing, title: "Nanopore sequencing · " + sequencing.title, tool: "nano" }
   ];
@@ -2404,10 +2423,29 @@ function updateCFU() {
     (range ? '<p class="callout warning">' + range + "</p>" : "");
 }
 
+function sopProgramRecordMarkup(programRecord, annealingTable, reactionMix) {
+  if (!programRecord) return "";
+  let html = '<h4 class="above-row">Suggested thermocycler program</h4>' +
+    '<p class="subtle">Based on Thermo Scientific 2X PCR Master Mix recommendations and annealing temperatures from Bisi-Johnson et al. (2023). Use 3 min initial denaturation for boiled DNA extracts. Confirm with instructor-approved assay sheet.</p>' +
+    '<div class="table-scroll"><table class="table-compact"><thead><tr><th scope="col">Stage</th><th scope="col">Temperature</th><th scope="col">Duration</th><th scope="col">Cycles</th></tr></thead><tbody>' +
+    programRecord.map((item) => '<tr><th scope="row">' + item.stage + '</th><td>' + item.temp + '</td><td>' + item.duration + '</td><td>' + item.cycles + '</td></tr>').join("") +
+    '</tbody></table></div>';
+  if (annealingTable) {
+    html += '<h4 class="above-row">Gene-specific annealing temperatures</h4>' +
+      '<div class="table-scroll"><table class="table-compact"><thead><tr><th scope="col">Target gene</th><th scope="col">Annealing temperature</th></tr></thead><tbody>' +
+      annealingTable.map((item) => '<tr><th scope="row">' + item.gene + '</th><td>' + item.temp + '</td></tr>').join("") +
+      '</tbody></table></div>';
+  }
+  if (reactionMix) {
+    html += '<p class="note">Reaction mix: ' + reactionMix + '</p>';
+  }
+  return html;
+}
+
 function sopStepsMarkup(stages, interactive = false) {
   const toolNames = { pcr: "Open PCR Assistant", nano: "Open Nanopore Sequencing" };
   const checks = sopChecks[sopKey()] || {};
-  return '<ol class="sop-flow">' + stages.map(({ title, steps, check, tool, calc }, si) => {
+  return '<ol class="sop-flow">' + stages.map(({ title, steps, check, tool, calc, programRecord, annealingTable, reactionMix }, si) => {
     const done = steps.filter((_, j) => checks[stepKey(si, j)]).length;
     const list = interactive ?
       '<ol class="compact-list sop-check">' + steps.map((step, j) => '<li><label><input type="checkbox" data-sop-step="' + stepKey(si, j) + '"' +
@@ -2416,6 +2454,7 @@ function sopStepsMarkup(stages, interactive = false) {
     return '<li class="card sop-step' + (interactive && done === steps.length ? " done" : "") + '"><h3>' + title +
       (interactive ? '<span class="sop-progress">' + done + " / " + steps.length + "</span>" : "") + "</h3>" + list +
       (interactive && calc === "cfu" ? cfuMarkup() : "") +
+      sopProgramRecordMarkup(programRecord, annealingTable, reactionMix) +
       '<p class="sop-checkpoint"><strong>Before moving on</strong> · ' + check + "</p>" +
       (interactive && tool ? '<button class="button above-row" type="button" data-sop-tool="' + tool + '">' +
         toolNames[tool] + "</button>" : "") + "</li>";
@@ -2450,10 +2489,23 @@ function renderSOPText() {
     "ADEDEJI TRAPS LABORATORY · Student tool kit",
     "Teaching SOP · " + method.title + " · " + sequencing.title,
     "Materials: instructor-approved nonpathogenic teaching culture, prepared DNA, or supplied reads.",
-    ...stages.flatMap(({ title, steps, check }, i) => [
+    ...stages.flatMap(({ title, steps, check, programRecord, annealingTable, reactionMix }, i) => [
       "", (i + 1) + ". " + title,
       ...steps.map((step, j) => (j + 1) + ") " + (checks[stepKey(i, j)] ? "[x] " : "[ ] ") + step),
-      "Before moving on · " + check
+      "Before moving on · " + check,
+      ...(programRecord ? [
+        "", "Suggested thermocycler program (Thermo Scientific 2X PCR Master Mix + Bisi-Johnson et al. 2023 annealing temps)",
+        "Stage | Temperature | Duration | Cycles",
+        ...programRecord.map((item) => item.stage + " | " + item.temp + " | " + item.duration + " | " + item.cycles),
+        ""
+      ] : []),
+      ...(annealingTable ? [
+        "Gene-specific annealing temperatures",
+        "Target gene | Annealing temperature",
+        ...annealingTable.map((item) => item.gene + " | " + item.temp),
+        ""
+      ] : []),
+      ...(reactionMix ? ["Reaction mix: " + reactionMix, ""] : [])
     ]),
     "", "References",
     "ASM Preparing Spread Plates Protocols — https://asm.org/protocols/preparing-spread-plates-protocols",
